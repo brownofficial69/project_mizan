@@ -59,6 +59,8 @@ Three pieces, stated plainly.
 
 The `-log(h)` barrier is self-concordant, which is what lets Newton's method converge cleanly. As the strength t increases, the solution approaches the boundary but never crosses it. The implementation uses a backtracking line search that enforces h(theta) > 0 at every step. An earlier draft used a `1 / h**2` barrier with a full Newton step and no line search. That version overshot the boundary and is not used.
 
+The library solvers (`barrier_minimise`, `barrier_minimise_nd`) multiply the barrier term by a scale `s`, minimising `f - (s/t) * log(h)`. By default `s` is the size of the objective's gradient at the start point, so the barrier grows with the objective and the answer does not change when the objective is weighted more heavily. With `s` fixed at 1, a heavily weighted objective drives the first stage into the boundary and the solver stalls there; this happened on a real model in Phase 1c (section 5b). Pass `scale=1.0` for the textbook form above, which is what the printed demo uses. Two cautions. The default is more cautious at a given `t` whenever that gradient is larger than 1, so reaching the same distance from the boundary needs a longer `t` schedule. And the default itself has not been run on the real model: Phase 1c tested `s = w`, while the default there works out to about `0.25·w` (the task gradient at the start point has norm 0.246), which sits between two settings that both worked but is not one of them.
+
 **The safety margin.** The gate computes:
 
     margin = mu - beta * (sigma * doubt) - tau

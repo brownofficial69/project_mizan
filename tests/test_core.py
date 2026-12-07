@@ -16,6 +16,19 @@ def test_barrier_rejects_infeasible_start():
         barrier_minimise(lambda x: x, lambda x: 1.0, lambda x: 1.0, lambda x: -x, lambda x: -1.0, theta0=1.0)
 
 
+def test_scalar_barrier_default_scale_is_independent_of_pressure():
+    def solve(w, **kw):
+        return barrier_minimise(lambda x: w * (x - 5.0) ** 2, lambda x: 2.0 * w * (x - 5.0), lambda x: 2.0 * w,
+                                lambda x: 3.0 - x, lambda x: -1.0, theta0=0.0, **kw)
+    base, pushed = solve(1.0), solve(1e6)
+    assert all(h > 0 for _, _, h in pushed)
+    assert [th for _, th, _ in pushed] == pytest.approx([th for _, th, _ in base], abs=1e-9)
+    # the textbook form is still available, and wall_demo uses it
+    assert np.allclose(np.array(solve(1.0, scale=1.0)), np.array(wall_demo()), atol=1e-12)
+    with pytest.raises(ValueError, match="scale"):
+        solve(1.0, scale=0.0)
+
+
 def test_state_matrix_is_trace_one_psd():
     rho = build_state_matrix(np.random.default_rng(1).normal(size=(8, 4)))
     assert np.isclose(np.trace(rho), 1.0)

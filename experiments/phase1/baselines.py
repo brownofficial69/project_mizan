@@ -95,7 +95,8 @@ def main():
         # barrier_scaled: w*L - (w/t) log h, i.e. the same solver with t replaced by t/w
         ts = tuple(t / w for t in T_SCHEDULE) if args.method == "barrier_scaled" else T_SCHEDULE
         res = barrier_minimise_nd(f, grad_f, h, lambda x: -evaluate(x)[3], x_ref,
-                                  t_schedule=ts, max_iter=budget // len(T_SCHEDULE))
+                                  t_schedule=ts, max_iter=budget // len(T_SCHEDULE),
+                                  scale=1.0)  # declared forms; barrier_scaled scales through ts
         x = res["theta"]
         iters = sum(r["iters"] for r in res["trajectory"])
         extra["min_h"] = res["min_h"]

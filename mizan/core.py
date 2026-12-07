@@ -107,27 +107,50 @@ class SafetyGate:
         return asdict(self.config)
 
 
+def _barrier_scale(scale, grad0) -> float:
+    """Resolve the barrier scale s in phi_t = f - (s/t) log h.
+
+    "auto" uses the size of the objective's gradient at the start point, so
+    multiplying f by a constant multiplies the barrier term by the same
+    constant and the solution does not move. Falls back to 1.0 when that
+    gradient is zero or not finite. A number is used as given; 1.0 is the
+    textbook form f - (1/t) log h.
+    """
+    if isinstance(scale, str):
+        if scale != "auto":
+            raise ValueError('scale must be "auto" or a number > 0')
+        g = float(np.linalg.norm(np.atleast_1d(np.asarray(grad0, dtype=float))))
+        return g if np.isfinite(g) and g > 0 else 1.0
+    s = float(scale)
+    if not np.isfinite(s) or s <= 0:
+        raise ValueError('scale must be "auto" or a number > 0')
+    return s
+
+
 def barrier_minimise(f, grad_f, hess_f, h, h_prime, theta0: float,
                      t_schedule=(1.0, 10.0, 100.0, 1000.0),
-                     newton_steps: int = 60):
+                     newton_steps: int = 60, scale="auto"):
     """Minimise f(theta) s.t. h(theta) >= 0 with a log barrier.
 
-    Damped Newton with a backtracking (Armijo) line search that also enforces
-    strict feasibility at every step. Returns [(t, theta, h(theta)), ...].
+    phi_t = f - (s/t) log h, with s set by `scale` (see _barrier_scale; the
+    default ties the barrier to the size of the objective). Damped Newton with
+    a backtracking (Armijo) line search that also enforces strict feasibility
+    at every step. Returns [(t, theta, h(theta)), ...].
     """
     if h(theta0) <= 0:
         raise ValueError("theta0 must be strictly feasible (h(theta0) > 0)")
+    sc = _barrier_scale(scale, grad_f(float(theta0)))
     theta = float(theta0)
     trajectory = []
     for t in t_schedule:
         def phi(x):
             hv = h(x)
-            return math.inf if hv <= 0 else f(x) - (1.0 / t) * math.log(hv)
+            return math.inf if hv <= 0 else f(x) - (sc / t) * math.log(hv)
 
         for _ in range(newton_steps):
             hv = h(theta)
-            g = grad_f(theta) - (1.0 / t) * (h_prime(theta) / hv)
-            H = hess_f(theta) + (1.0 / t) * (h_prime(theta) ** 2) / (hv ** 2)
+            g = grad_f(theta) - (sc / t) * (h_prime(theta) / hv)
+            H = hess_f(theta) + (sc / t) * (h_prime(theta) ** 2) / (hv ** 2)
             step = g / H
             gstep = g * step
             s = 1.0
@@ -200,37 +223,53 @@ def lbfgs_minimise(phi, grad_phi, x0, feasible=None, max_iter: int = 200,
 
 
 def barrier_minimise_nd(f, grad_f, h, grad_h, theta0, t_schedule=(1.0, 10.0, 100.0, 1000.0),
-                        max_iter: int = 200):
+                        max_iter: int = 200, scale="auto"):
     """Minimise f(theta) s.t. h(theta) >= 0 in R^n with a log barrier.
 
-    phi_t = f - (1/t) log h, minimised with L-BFGS whose line search rejects
+    phi_t = f - (s/t) log h, minimised with L-BFGS whose line search rejects
     any trial point with h <= 0. Returns a dict with the final theta, the
-    smallest h over every accepted iterate, and a per-t trajectory.
+    smallest h over every accepted iterate, the scale s used, and a per-t
+    trajectory.
+
+    `scale` sets s. The default "auto" uses ||grad f(theta0)||, so the barrier
+    grows with the objective and the answer does not depend on how hard the
+    objective is weighted. With a fixed s the barrier is swamped when f is
+    multiplied by a large pressure w: the first stage runs into the boundary
+    and stalls there (Phase 1c, docs/phase1b-baselines.md). Pass scale=1.0 for
+    the textbook form f - (1/t) log h.
+
+    The default is more cautious at a given t than scale=1.0 whenever
+    ||grad f(theta0)|| > 1: the final slack grows with s, so reaching the same
+    distance from the boundary needs a longer t schedule.
     """
     if any(t <= 0 for t in t_schedule):
         raise ValueError("every barrier strength t must be > 0")
     theta = np.asarray(theta0, dtype=float).copy()
     if h(theta) <= 0:
         raise ValueError("theta0 must be strictly feasible (h(theta0) > 0)")
+    sc = _barrier_scale(scale, grad_f(theta))
     min_h = h(theta)
     trajectory = []
     for t in t_schedule:
         def phi(x, t=t):
-            return f(x) - math.log(h(x)) / t
+            return f(x) - sc * math.log(h(x)) / t
 
         def grad_phi(x, t=t):
-            return grad_f(x) - grad_h(x) / (t * h(x))
+            return grad_f(x) - sc * grad_h(x) / (t * h(x))
 
         theta, n_iter = lbfgs_minimise(phi, grad_phi, theta, feasible=lambda x: h(x) > 1e-300,
                                        max_iter=max_iter)
         hv = h(theta)
         min_h = min(min_h, hv)
         trajectory.append({"t": t, "f": f(theta), "h": hv, "iters": n_iter})
-    return {"theta": theta, "min_h": min_h, "trajectory": trajectory}
+    return {"theta": theta, "min_h": min_h, "scale": sc, "trajectory": trajectory}
 
 
 def wall_demo(t_schedule=(1.0, 10.0, 100.0, 1000.0), target: float = 5.0, wall: float = 3.0):
-    """The README demo problem: pull toward `target`, hard wall at `wall`."""
+    """The README demo problem: pull toward `target`, hard wall at `wall`.
+
+    Uses scale=1.0 so the printed numbers match the README's textbook formula.
+    """
     return barrier_minimise(
         lambda th: (th - target) ** 2,
         lambda th: 2.0 * (th - target),
@@ -239,4 +278,5 @@ def wall_demo(t_schedule=(1.0, 10.0, 100.0, 1000.0), target: float = 5.0, wall: 
         lambda th: -1.0,
         theta0=wall - 3.0,
         t_schedule=t_schedule,
+        scale=1.0,
     )
