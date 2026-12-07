@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "d": 768,
+    "n_task_tokens": 102,
+    "n_ref_tokens": 147,
+    "model": "EleutherAI/pythia-160m",
+    "dtype": "float64",
+    "budget": 1800,
+    "t_schedule": [
+      1.0,
+      10.0,
+      100.0
+    ],
+    "reference_nll": 5.878487808778706
+  },
+  "row": {
+    "method": "scaled_penalty",
+    "eps": 1.8049506279058662,
+    "pressure_w": 100.0,
+    "task_nll": 0.1281990304291867,
+    "kl": 1.805507192860688,
+    "violation": 0.0005565649548218143,
+    "iters": 1800,
+    "seconds": 848.5,
+    "device": "cuda",
+    "full_model_nll": 0.12820047926451253,
+    "full_model_kl": 1.8055080275187751,
+    "lambda": 10000.0
+  }
+}
