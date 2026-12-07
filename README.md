@@ -117,11 +117,16 @@ Deployable means the service is operable: it builds, is tested, validates input,
 
 ## 5b. Phase 1 result on a real model (Pythia-160M)
 
-Write-up with every run, including the inconclusive ones: [`docs/phase1-writeup.md`](docs/phase1-writeup.md).
+Write-up with every run, including the inconclusive and failed ones: [`docs/phase1-writeup.md`](docs/phase1-writeup.md). Full tables for the stronger baselines: [`docs/phase1b-baselines.md`](docs/phase1b-baselines.md).
 
-![Overshoot vs pressure](docs/figures/phase1-overshoot.png)
+![All four methods at both limits](docs/figures/phase1b-baselines.png)
 
-At a binding 1.8-nat KL limit, a fixed-weight soft penalty overshot by 0.0005 → 0.326 nats as pressure rose from 1 to 1000. The log-barrier never crossed, and its task loss was within 0.04 nats of the penalty's. At 4.0 nats the result was inconclusive, and three of the six runs could not tell the methods apart. The baseline is weak (no augmented Lagrangian yet), and the limit is a trust region, not a safety property.
+- **A fixed-weight soft penalty leaks.** At a binding 1.8-nat KL limit it overshot by 0.0005 → 0.326 nats as pressure rose from 1 to 1000. The log-barrier never crossed.
+- **The standard baselines match the barrier.** A scaled penalty and an augmented Lagrangian kept the overshoot far below 1% of the limit at every pressure, with task loss never more than 0.005 nats worse than the barrier's. The barrier beats a weak baseline, not these.
+- **The barrier as first written stalls at very high pressure.** It held the limit but ended about 1.3 nats worse on task loss, and three times the iterations did not fix it. Scaling the barrier with the pressure did.
+- **What the barrier still has** is strict feasibility: it is never over the limit at any step. Whether that matters is untested.
+
+The limit is a trust region on 12 sentences, not a safety property.
 
 ## 6. Roadmap and Limitations
 
