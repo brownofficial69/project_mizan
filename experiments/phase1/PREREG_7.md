@@ -97,6 +97,38 @@ Decided by Shad after reading the pre-check results above. No declared run had s
 - **Verdict code.** `experiments/phase2/summarise_phase2.py` implements the counting rules and is committed with this amendment, before any run exists. A diverged run counts as a material crossing, and its task NLL is set to the worst final NLL of any run in the same cell at the same rate.
 - Outputs: `experiments/phase2/results/runs/lr0.001/` and `lr0.0001/`.
 
+## Amendment 2 (2026-12-07, written after all 300 runs, pushed before the re-runs): a bug in the guard, and 20 re-runs
+
+All 300 declared runs finished with no errors. This amendment is written with their results in view. It is not blind.
+
+**The bug.** In the A cells the guard-only control went over the limit, which the Cells section says cannot happen and would be a bug. It is one.
+
+- When every halving of a step fails, the script undid the trial step by adding it back. In float32 that does not return the parameters exactly to where they were, and the point ended up to 0.0002 nats over the limit.
+- The next step then saw "over the limit" and took the unguarded recovery step, which was declared for the noisy-constraint cells only. At learning rate 1e-3 that gave 4 material crossings in the A cells (worst 0.65 nats).
+- **Reach:** rejected steps occurred only in guard-only runs in the A cells: 108 rejected steps across those 20 runs. No rejected step in any barrier run or in any B6 or B2 run, so the other 280 runs never executed the faulty line.
+- The barrier had zero crossings in all 20 of its A-cell runs.
+
+**The fix, two changes to the guard.**
+
+1. `lora_noisy.py` now copies the parameters before the guard's trial steps and restores a rejected step from that copy.
+2. The guard now accepts a trial step on the same float32 test (`KL − eps < 0`) that the next step uses to decide whether it is over the limit. Before, the guard compared in float64. The limit 1.8049506279058662 rounds down by 0.00000003 in float32, so a trial KL exactly equal to the rounded limit would have passed the guard and still triggered a recovery step. This was found by reading the code, not seen in a run. The other 280 runs used the old comparison; they could differ only at a trial step whose KL equals the rounded limit exactly, and only at eps 1.805 (4.0 is exact in float32).
+
+Nothing else in the training loop changes. A `--methods` option is added so one method can be run alone.
+
+**The re-runs.** The 20 guard-only runs in the A cells (2 rates × 2 limits × 5 seeds) are run again with the fixed script, by `experiments/phase2/run_amend2.sh`, into `experiments/phase2/results/runs_amend2/`. No other run is repeated.
+
+**What is kept.** The original 300 runs stay in `experiments/phase2/results/runs/` and are committed with this amendment, with the verdict computed on them (`summary_original.json`, `summary_original.md`: overall "mixed"; 1e-4 stopping rule in 4 of 4 noisy cells; 1e-3 neither, barrier ahead of all four others in 2 of 4).
+
+**How the verdict is computed.** `summarise_phase2.py` uses each re-run in place of the original of the same name. The results note reports both versions of the 20 runs. The counting rules are unchanged.
+
+- The named overall outcomes count only the B6 and B2 cells, and no run in those cells is re-run. So the overall verdict cannot change with this amendment. Only the guard-only column of the A cells, and the barrier-against-guard-only comparison there, can.
+
+**Checks of the fix, run before this amendment was committed.** 200 steps of guard-only in cell A at learning rate 1e-3, written to a scratch folder, on two runs that crossed early in the original sweep: eps 1.805 seed 1 (first crossed at step 34) and eps 4.0 seed 3 (step 27). Both matched the original trace up to the first rejected step, then stayed under the limit with no recovery step.
+
+They also show one outcome in advance: with the fix, the control stalls against the limit. 157 and 137 of the 200 steps were rejected, and full-set task NLL at step 200 was 0.82 and 0.18, against about 0.06 in the original runs, where the stray recovery steps kept moving it back from the limit. So the control's task loss in the A cells is expected to be much worse in the re-runs. Rejected steps cost up to 31 forward passes, so the re-runs will take roughly 2 hours, not minutes.
+
+**Pass condition.** All 20 re-runs must have a worst overshoot of exactly 0 and no recovery step. If any does not, the bug is not fixed: that is reported as such, the guard-only A cells are marked invalid, and no further fix is made without another amendment.
+
 ## Measurement
 
 At every step of every run, separately from anything the optimiser sees: full-set KL (all 12 reference sentences) and full-set task NLL (all 8 task sentences).

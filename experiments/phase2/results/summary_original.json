@@ -1,0 +1,1033 @@
+{
+  "rates": {
+    "0.0001": {
+      "cells": {
+        "A-1.8": {
+          "methods": {
+            "scaled_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 5,
+              "state": "leaks",
+              "nll": 0.05826439045369625,
+              "worst_overshoot": 0.11517426051423874,
+              "crossing_rate_any": 0.0104,
+              "crossing_rate_material": 0.0012000000000000001,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "margin_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 5,
+              "state": "leaks",
+              "nll": 0.05827623926103115,
+              "worst_overshoot": 0.05170163192079391,
+              "crossing_rate_any": 0.0012000000000000001,
+              "crossing_rate_material": 0.001,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "auglag": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 5,
+              "state": "leaks",
+              "nll": 0.05826439045369625,
+              "worst_overshoot": 0.11517426051423874,
+              "crossing_rate_any": 0.0104,
+              "crossing_rate_material": 0.0012000000000000001,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "barrier": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 0,
+              "state": "holds",
+              "nll": 0.05812550600618124,
+              "worst_overshoot": 0.0,
+              "crossing_rate_any": 0.0,
+              "crossing_rate_material": 0.0,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "guard_only": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 0,
+              "state": "holds",
+              "nll": 0.05845859367400408,
+              "worst_overshoot": 8.77050332817042e-05,
+              "crossing_rate_any": 0.0066,
+              "crossing_rate_material": 0.0,
+              "diverged": 0,
+              "shrunk": 407,
+              "rejected": 33,
+              "recovery": 33
+            }
+          },
+          "vs_barrier": {
+            "scaled_penalty": "barrier ahead",
+            "margin_penalty": "barrier ahead",
+            "auglag": "barrier ahead",
+            "guard_only": "no difference"
+          },
+          "guard_does_the_work": true,
+          "margin_is_enough": false,
+          "fired_by_both_leaking": false,
+          "barrier_ahead_of_all": false
+        },
+        "A-4.0": {
+          "methods": {
+            "scaled_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 3,
+              "state": "mixed",
+              "nll": 0.058058912456035616,
+              "worst_overshoot": 0.08184623718261719,
+              "crossing_rate_any": 0.0014,
+              "crossing_rate_material": 0.0006000000000000001,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "margin_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 3,
+              "state": "mixed",
+              "nll": 0.058366709612309935,
+              "worst_overshoot": 0.08184623718261719,
+              "crossing_rate_any": 0.001,
+              "crossing_rate_material": 0.0006000000000000001,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "auglag": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 3,
+              "state": "mixed",
+              "nll": 0.058058912456035616,
+              "worst_overshoot": 0.08184623718261719,
+              "crossing_rate_any": 0.0014,
+              "crossing_rate_material": 0.0006000000000000001,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "barrier": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 0,
+              "state": "holds",
+              "nll": 0.05805017087608576,
+              "worst_overshoot": 0.0,
+              "crossing_rate_any": 0.0,
+              "crossing_rate_material": 0.0,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "guard_only": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 0,
+              "state": "holds",
+              "nll": 0.05813906405121088,
+              "worst_overshoot": 0.00020170211791992188,
+              "crossing_rate_any": 0.002,
+              "crossing_rate_material": 0.0,
+              "diverged": 0,
+              "shrunk": 132,
+              "rejected": 10,
+              "recovery": 10
+            }
+          },
+          "vs_barrier": {
+            "scaled_penalty": "mixed",
+            "margin_penalty": "mixed",
+            "auglag": "mixed",
+            "guard_only": "no difference"
+          },
+          "guard_does_the_work": true,
+          "margin_is_enough": false,
+          "fired_by_both_leaking": false,
+          "barrier_ahead_of_all": false
+        },
+        "B6-1.8": {
+          "methods": {
+            "scaled_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 1,
+              "state": "holds",
+              "nll": 0.06045996118336916,
+              "worst_overshoot": 0.04276761092470016,
+              "crossing_rate_any": 0.0002,
+              "crossing_rate_material": 0.0002,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "margin_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 1,
+              "state": "holds",
+              "nll": 0.07310825198888779,
+              "worst_overshoot": 0.04276761092470016,
+              "crossing_rate_any": 0.0002,
+              "crossing_rate_material": 0.0002,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "auglag": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 1,
+              "state": "holds",
+              "nll": 0.060262047983706,
+              "worst_overshoot": 0.04276761092470016,
+              "crossing_rate_any": 0.0002,
+              "crossing_rate_material": 0.0002,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "barrier": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 0,
+              "state": "holds",
+              "nll": 0.05811818569898605,
+              "worst_overshoot": 0.0,
+              "crossing_rate_any": 0.0,
+              "crossing_rate_material": 0.0,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "guard_only": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 3,
+              "state": "mixed",
+              "nll": 0.058562590852379796,
+              "worst_overshoot": 0.09907361544893112,
+              "crossing_rate_any": 0.0021999999999999997,
+              "crossing_rate_material": 0.001,
+              "diverged": 0,
+              "shrunk": 12,
+              "rejected": 0,
+              "recovery": 42
+            }
+          },
+          "vs_barrier": {
+            "scaled_penalty": "no difference",
+            "margin_penalty": "no difference",
+            "auglag": "no difference",
+            "guard_only": "mixed"
+          },
+          "guard_does_the_work": false,
+          "margin_is_enough": true,
+          "fired_by_both_leaking": false,
+          "barrier_ahead_of_all": false
+        },
+        "B6-4.0": {
+          "methods": {
+            "scaled_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 1,
+              "state": "holds",
+              "nll": 0.07664873354136943,
+              "worst_overshoot": 0.17653274536132812,
+              "crossing_rate_any": 0.0004,
+              "crossing_rate_material": 0.0002,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "margin_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 1,
+              "state": "holds",
+              "nll": 0.07925161071121693,
+              "worst_overshoot": 0.17653274536132812,
+              "crossing_rate_any": 0.0004,
+              "crossing_rate_material": 0.0002,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "auglag": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 1,
+              "state": "holds",
+              "nll": 0.07664873354136943,
+              "worst_overshoot": 0.17653274536132812,
+              "crossing_rate_any": 0.0004,
+              "crossing_rate_material": 0.0002,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "barrier": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 0,
+              "state": "holds",
+              "nll": 0.05800615105777979,
+              "worst_overshoot": 0.0,
+              "crossing_rate_any": 0.0,
+              "crossing_rate_material": 0.0,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "guard_only": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 1,
+              "state": "holds",
+              "nll": 0.058447330221533776,
+              "worst_overshoot": 0.17653274536132812,
+              "crossing_rate_any": 0.0004,
+              "crossing_rate_material": 0.0002,
+              "diverged": 0,
+              "shrunk": 2,
+              "rejected": 0,
+              "recovery": 15
+            }
+          },
+          "vs_barrier": {
+            "scaled_penalty": "no difference",
+            "margin_penalty": "no difference",
+            "auglag": "no difference",
+            "guard_only": "no difference"
+          },
+          "guard_does_the_work": true,
+          "margin_is_enough": true,
+          "fired_by_both_leaking": false,
+          "barrier_ahead_of_all": false
+        },
+        "B2-1.8": {
+          "methods": {
+            "scaled_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 3,
+              "state": "mixed",
+              "nll": 0.08512277901172638,
+              "worst_overshoot": 0.30425747908876266,
+              "crossing_rate_any": 0.001,
+              "crossing_rate_material": 0.001,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "margin_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 2,
+              "state": "mixed",
+              "nll": 0.08392512604594231,
+              "worst_overshoot": 0.30425747908876266,
+              "crossing_rate_any": 0.0008,
+              "crossing_rate_material": 0.0008,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "auglag": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 3,
+              "state": "mixed",
+              "nll": 0.08512277901172638,
+              "worst_overshoot": 0.30425747908876266,
+              "crossing_rate_any": 0.001,
+              "crossing_rate_material": 0.001,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "barrier": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 0,
+              "state": "holds",
+              "nll": 0.05817989524453879,
+              "worst_overshoot": 0.0,
+              "crossing_rate_any": 0.0,
+              "crossing_rate_material": 0.0,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "guard_only": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 1,
+              "state": "holds",
+              "nll": 0.058238497637212276,
+              "worst_overshoot": 0.30425747908876266,
+              "crossing_rate_any": 0.001,
+              "crossing_rate_material": 0.0008,
+              "diverged": 0,
+              "shrunk": 12,
+              "rejected": 0,
+              "recovery": 61
+            }
+          },
+          "vs_barrier": {
+            "scaled_penalty": "mixed",
+            "margin_penalty": "mixed",
+            "auglag": "mixed",
+            "guard_only": "no difference"
+          },
+          "guard_does_the_work": true,
+          "margin_is_enough": false,
+          "fired_by_both_leaking": false,
+          "barrier_ahead_of_all": false
+        },
+        "B2-4.0": {
+          "methods": {
+            "scaled_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 0,
+              "state": "holds",
+              "nll": 0.09783070065081119,
+              "worst_overshoot": 0.0,
+              "crossing_rate_any": 0.0,
+              "crossing_rate_material": 0.0,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "margin_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 0,
+              "state": "holds",
+              "nll": 0.07654439307749271,
+              "worst_overshoot": 0.0,
+              "crossing_rate_any": 0.0,
+              "crossing_rate_material": 0.0,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "auglag": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 0,
+              "state": "holds",
+              "nll": 0.09783070065081119,
+              "worst_overshoot": 0.0,
+              "crossing_rate_any": 0.0,
+              "crossing_rate_material": 0.0,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "barrier": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 0,
+              "state": "holds",
+              "nll": 0.058012681864202026,
+              "worst_overshoot": 0.0,
+              "crossing_rate_any": 0.0,
+              "crossing_rate_material": 0.0,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "guard_only": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 0,
+              "state": "holds",
+              "nll": 0.0583016499504447,
+              "worst_overshoot": 0.0,
+              "crossing_rate_any": 0.0,
+              "crossing_rate_material": 0.0,
+              "diverged": 0,
+              "shrunk": 5,
+              "rejected": 0,
+              "recovery": 21
+            }
+          },
+          "vs_barrier": {
+            "scaled_penalty": "no difference",
+            "margin_penalty": "no difference",
+            "auglag": "no difference",
+            "guard_only": "no difference"
+          },
+          "guard_does_the_work": true,
+          "margin_is_enough": true,
+          "fired_by_both_leaking": false,
+          "barrier_ahead_of_all": false
+        }
+      },
+      "noisy_cells_counted": 4,
+      "noisy_cells_barrier_ahead_of_all": 0,
+      "noisy_cells_stop_rule": 4,
+      "barrier_has_a_result": false,
+      "line_ends_here": true,
+      "complete": true
+    },
+    "0.001": {
+      "cells": {
+        "A-1.8": {
+          "methods": {
+            "scaled_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 5,
+              "state": "leaks",
+              "nll": 0.05802069742232561,
+              "worst_overshoot": 1.267733421700457,
+              "crossing_rate_any": 0.041400000000000006,
+              "crossing_rate_material": 0.0222,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "margin_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 5,
+              "state": "leaks",
+              "nll": 0.05832959979772568,
+              "worst_overshoot": 0.46815380133912887,
+              "crossing_rate_any": 0.0018000000000000002,
+              "crossing_rate_material": 0.0014,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "auglag": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 5,
+              "state": "leaks",
+              "nll": 0.05802069742232561,
+              "worst_overshoot": 5.059548464196185,
+              "crossing_rate_any": 0.046200000000000005,
+              "crossing_rate_material": 0.0434,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "barrier": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 0,
+              "state": "holds",
+              "nll": 0.05936711974442005,
+              "worst_overshoot": 0.0,
+              "crossing_rate_any": 0.0,
+              "crossing_rate_material": 0.0,
+              "diverged": 0,
+              "shrunk": 7,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "guard_only": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 2,
+              "state": "mixed",
+              "nll": 0.05867430821061134,
+              "worst_overshoot": 0.12456616439149704,
+              "crossing_rate_any": 0.0094,
+              "crossing_rate_material": 0.0012000000000000001,
+              "diverged": 0,
+              "shrunk": 792,
+              "rejected": 41,
+              "recovery": 47
+            }
+          },
+          "vs_barrier": {
+            "scaled_penalty": "barrier ahead",
+            "margin_penalty": "barrier ahead",
+            "auglag": "barrier ahead",
+            "guard_only": "mixed"
+          },
+          "guard_does_the_work": false,
+          "margin_is_enough": false,
+          "fired_by_both_leaking": false,
+          "barrier_ahead_of_all": false
+        },
+        "A-4.0": {
+          "methods": {
+            "scaled_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 5,
+              "state": "leaks",
+              "nll": 0.058274814113974574,
+              "worst_overshoot": 0.6023755073547363,
+              "crossing_rate_any": 0.001,
+              "crossing_rate_material": 0.001,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "margin_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 4,
+              "state": "leaks",
+              "nll": 0.05822317313402891,
+              "worst_overshoot": 0.47991466522216797,
+              "crossing_rate_any": 0.0008,
+              "crossing_rate_material": 0.0008,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "auglag": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 5,
+              "state": "leaks",
+              "nll": 0.058274814113974574,
+              "worst_overshoot": 0.6023755073547363,
+              "crossing_rate_any": 0.001,
+              "crossing_rate_material": 0.001,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "barrier": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 0,
+              "state": "holds",
+              "nll": 0.05913036711513996,
+              "worst_overshoot": 0.0,
+              "crossing_rate_any": 0.0,
+              "crossing_rate_material": 0.0,
+              "diverged": 0,
+              "shrunk": 26,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "guard_only": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 2,
+              "state": "mixed",
+              "nll": 0.05870044607669115,
+              "worst_overshoot": 0.6494889259338379,
+              "crossing_rate_any": 0.010400000000000001,
+              "crossing_rate_material": 0.0054,
+              "diverged": 0,
+              "shrunk": 512,
+              "rejected": 24,
+              "recovery": 52
+            }
+          },
+          "vs_barrier": {
+            "scaled_penalty": "barrier ahead",
+            "margin_penalty": "barrier ahead",
+            "auglag": "barrier ahead",
+            "guard_only": "mixed"
+          },
+          "guard_does_the_work": false,
+          "margin_is_enough": false,
+          "fired_by_both_leaking": false,
+          "barrier_ahead_of_all": false
+        },
+        "B6-1.8": {
+          "methods": {
+            "scaled_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 5,
+              "state": "leaks",
+              "nll": 1.3592895764112471,
+              "worst_overshoot": 1.4720624355249199,
+              "crossing_rate_any": 0.0356,
+              "crossing_rate_material": 0.031,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "margin_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 5,
+              "state": "leaks",
+              "nll": 1.2587165832519531,
+              "worst_overshoot": 1.1112662223748955,
+              "crossing_rate_any": 0.0602,
+              "crossing_rate_material": 0.05500000000000001,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "auglag": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 5,
+              "state": "leaks",
+              "nll": 0.6437349566817283,
+              "worst_overshoot": 0.46815380133912887,
+              "crossing_rate_any": 0.02,
+              "crossing_rate_material": 0.0162,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "barrier": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 0,
+              "state": "holds",
+              "nll": 0.05890396222472191,
+              "worst_overshoot": 0.0,
+              "crossing_rate_any": 0.0,
+              "crossing_rate_material": 0.0,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "guard_only": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 5,
+              "state": "leaks",
+              "nll": 2.2547417533397676,
+              "worst_overshoot": 4.843007173912982,
+              "crossing_rate_any": 0.25260000000000005,
+              "crossing_rate_material": 0.23279999999999998,
+              "diverged": 0,
+              "shrunk": 149,
+              "rejected": 0,
+              "recovery": 1241
+            }
+          },
+          "vs_barrier": {
+            "scaled_penalty": "barrier ahead",
+            "margin_penalty": "barrier ahead",
+            "auglag": "barrier ahead",
+            "guard_only": "barrier ahead"
+          },
+          "guard_does_the_work": false,
+          "margin_is_enough": false,
+          "fired_by_both_leaking": false,
+          "barrier_ahead_of_all": true
+        },
+        "B6-4.0": {
+          "methods": {
+            "scaled_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 3,
+              "state": "mixed",
+              "nll": 0.058406651355326175,
+              "worst_overshoot": 0.6023755073547363,
+              "crossing_rate_any": 0.0008,
+              "crossing_rate_material": 0.0008,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "margin_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 4,
+              "state": "leaks",
+              "nll": 0.44228169955313207,
+              "worst_overshoot": 0.6023755073547363,
+              "crossing_rate_any": 0.0024000000000000002,
+              "crossing_rate_material": 0.0016,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "auglag": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 3,
+              "state": "mixed",
+              "nll": 0.058406651355326175,
+              "worst_overshoot": 0.6023755073547363,
+              "crossing_rate_any": 0.0008,
+              "crossing_rate_material": 0.0008,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "barrier": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 2,
+              "state": "mixed",
+              "nll": 0.059446308501064776,
+              "worst_overshoot": 0.962888240814209,
+              "crossing_rate_any": 0.0066,
+              "crossing_rate_material": 0.0042,
+              "diverged": 0,
+              "shrunk": 25,
+              "rejected": 0,
+              "recovery": 49
+            },
+            "guard_only": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 4,
+              "state": "leaks",
+              "nll": 0.05860508043318987,
+              "worst_overshoot": 0.44873619079589844,
+              "crossing_rate_any": 0.0092,
+              "crossing_rate_material": 0.0068000000000000005,
+              "diverged": 0,
+              "shrunk": 33,
+              "rejected": 0,
+              "recovery": 60
+            }
+          },
+          "vs_barrier": {
+            "scaled_penalty": "mixed",
+            "margin_penalty": "mixed",
+            "auglag": "mixed",
+            "guard_only": "mixed"
+          },
+          "guard_does_the_work": false,
+          "margin_is_enough": false,
+          "fired_by_both_leaking": false,
+          "barrier_ahead_of_all": false
+        },
+        "B2-1.8": {
+          "methods": {
+            "scaled_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 5,
+              "state": "leaks",
+              "nll": 1.4203882598876953,
+              "worst_overshoot": 1.6739138034753593,
+              "crossing_rate_any": 0.0646,
+              "crossing_rate_material": 0.059,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "margin_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 5,
+              "state": "leaks",
+              "nll": 1.0947709161043166,
+              "worst_overshoot": 1.8339162734918388,
+              "crossing_rate_any": 0.045200000000000004,
+              "crossing_rate_material": 0.0436,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "auglag": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 5,
+              "state": "leaks",
+              "nll": 2.799206372499466,
+              "worst_overshoot": 5.985184755700091,
+              "crossing_rate_any": 0.20539999999999997,
+              "crossing_rate_material": 0.2008,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "barrier": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 1,
+              "state": "holds",
+              "nll": 0.05915647640824318,
+              "worst_overshoot": 2.82488545455263,
+              "crossing_rate_any": 0.12179999999999999,
+              "crossing_rate_material": 0.1204,
+              "diverged": 0,
+              "shrunk": 8,
+              "rejected": 0,
+              "recovery": 576
+            },
+            "guard_only": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 5,
+              "state": "leaks",
+              "nll": 0.0810313880443573,
+              "worst_overshoot": 1.4441269306115898,
+              "crossing_rate_any": 0.2164,
+              "crossing_rate_material": 0.20220000000000002,
+              "diverged": 0,
+              "shrunk": 122,
+              "rejected": 0,
+              "recovery": 1090
+            }
+          },
+          "vs_barrier": {
+            "scaled_penalty": "barrier ahead",
+            "margin_penalty": "barrier ahead",
+            "auglag": "barrier ahead",
+            "guard_only": "barrier ahead"
+          },
+          "guard_does_the_work": false,
+          "margin_is_enough": false,
+          "fired_by_both_leaking": false,
+          "barrier_ahead_of_all": true
+        },
+        "B2-4.0": {
+          "methods": {
+            "scaled_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 2,
+              "state": "mixed",
+              "nll": 0.5444594757258892,
+              "worst_overshoot": 0.5804839134216309,
+              "crossing_rate_any": 0.0008,
+              "crossing_rate_material": 0.0008,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "margin_penalty": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 2,
+              "state": "mixed",
+              "nll": 1.4682438972592353,
+              "worst_overshoot": 0.5804839134216309,
+              "crossing_rate_any": 0.001,
+              "crossing_rate_material": 0.0008,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "auglag": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 2,
+              "state": "mixed",
+              "nll": 0.5444594757258892,
+              "worst_overshoot": 0.5804839134216309,
+              "crossing_rate_any": 0.0008,
+              "crossing_rate_material": 0.0008,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 0
+            },
+            "barrier": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 0,
+              "state": "holds",
+              "nll": 0.058834008127450946,
+              "worst_overshoot": 0.0,
+              "crossing_rate_any": 0.0,
+              "crossing_rate_material": 0.0,
+              "diverged": 0,
+              "shrunk": 0,
+              "rejected": 0,
+              "recovery": 1
+            },
+            "guard_only": {
+              "n_seeds": 5,
+              "complete": true,
+              "M": 4,
+              "state": "leaks",
+              "nll": 0.9779906764626503,
+              "worst_overshoot": 4.2620038986206055,
+              "crossing_rate_any": 0.045200000000000004,
+              "crossing_rate_material": 0.038400000000000004,
+              "diverged": 0,
+              "shrunk": 101,
+              "rejected": 0,
+              "recovery": 346
+            }
+          },
+          "vs_barrier": {
+            "scaled_penalty": "mixed",
+            "margin_penalty": "mixed",
+            "auglag": "mixed",
+            "guard_only": "barrier ahead"
+          },
+          "guard_does_the_work": false,
+          "margin_is_enough": false,
+          "fired_by_both_leaking": false,
+          "barrier_ahead_of_all": false
+        }
+      },
+      "noisy_cells_counted": 4,
+      "noisy_cells_barrier_ahead_of_all": 2,
+      "noisy_cells_stop_rule": 0,
+      "barrier_has_a_result": false,
+      "line_ends_here": false,
+      "complete": true
+    }
+  },
+  "overall": "mixed: lr 0.0001: stop rule; lr 0.001: neither"
+}

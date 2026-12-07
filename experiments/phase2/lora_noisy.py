@@ -223,17 +223,18 @@ def train(prob: Problem, method: str, eps: float, cell: str, seed: int, steps: i
             else:
                 applied, factor = 0.0, 1.0
                 accepted = False
+                saved = [p.clone() for p in params]  # Amendment 2: a rejected step is restored from this copy
                 for _ in range(MAX_HALVINGS + 1):
                     for p, s in zip(params, step_vec):
                         p.sub_((factor - applied) * s)
                     applied = factor
-                    if float(prob.kl(ri)) < eps:
+                    if float(prob.kl(ri) - eps) < 0.0:  # Amendment 2: the same float32 test the next step uses
                         accepted = True
                         break
                     factor *= 0.5
                 if not accepted:
-                    for p, s in zip(params, step_vec):
-                        p.add_(applied * s)
+                    for p, p0 in zip(params, saved):
+                        p.copy_(p0)
                     counts["rejected"] += 1
                 elif applied < 1.0:
                     counts["shrunk"] += 1
@@ -276,7 +277,8 @@ def meta(prob: Problem, device: str) -> dict:
     return {"model": MODEL, "dtype": "float32", "device": device, "lora": {"rank": RANK, "alpha": ALPHA, "a_std": A_STD,
             "target": "attention.query_key_value, all layers", "n_params": prob.n_params()},
             "task_batch": TASK_BATCH, "cells": CELLS, "lam": LAM, "rho0": RHO0, "al_every": AL_EVERY,
-            "margin_frac": MARGIN_FRAC, "t_schedule": T_SCHEDULE, "max_halvings": MAX_HALVINGS}
+            "margin_frac": MARGIN_FRAC, "t_schedule": T_SCHEDULE, "max_halvings": MAX_HALVINGS,
+            "rejected_step_restore": "exact copy (Amendment 2)"}
 
 
 def main():
@@ -288,6 +290,7 @@ def main():
     ap.add_argument("--steps", type=int, default=1000)
     ap.add_argument("--lr", type=float)
     ap.add_argument("--device", default="cuda", choices=["cpu", "cuda"])
+    ap.add_argument("--methods", default=",".join(METHODS), help="run mode only: comma-separated subset of methods")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
@@ -336,7 +339,7 @@ def main():
                                                     "precision": prec}, indent=2))
 
     else:
-        for method in METHODS:
+        for method in [x for x in METHODS if x in args.methods.split(",")]:
             f = out / f"{args.cell}_eps{args.eps:g}_seed{args.seed}_{method}.json"
             if f.exists():
                 print("skip", f.name, flush=True)

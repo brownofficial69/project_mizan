@@ -15,7 +15,10 @@ Barrier against method X in a cell:
   no difference  : both hold with NLL within 0.1, or both leak
   mixed          : anything else
 
-Run: python experiments/phase2/summarise_phase2.py [--runs DIR] [--out DIR]
+Amendment 2: files in results/runs_amend2/lr*/ replace originals of the same name
+(--replace none gives the verdict on the original 300 runs).
+
+Run: python experiments/phase2/summarise_phase2.py [--runs DIR] [--out DIR] [--replace DIR|none]
 """
 
 from __future__ import annotations
@@ -53,8 +56,13 @@ def compare(bar: dict, x: dict) -> str:
     return "mixed"
 
 
-def load(rate_dir: Path) -> list[dict]:
-    return [json.loads(f.read_text())["summary"] for f in sorted(rate_dir.glob("*.json"))]
+def load(rate_dir: Path, replace_dir: Path | None = None) -> list[dict]:
+    """Runs for one rate. A file of the same name in replace_dir (Amendment 2 re-runs) takes the place
+    of the original."""
+    files = {f.name: f for f in sorted(rate_dir.glob("*.json"))}
+    if replace_dir is not None and replace_dir.is_dir():
+        files.update({f.name: f for f in sorted(replace_dir.glob("*.json"))})
+    return [json.loads(files[k].read_text())["summary"] for k in sorted(files)]
 
 
 def eps_key(eps: float) -> str:
@@ -127,7 +135,8 @@ def table(rate: dict) -> str:
             d = v["methods"].get(m)
             cells.append("—" if d is None else
                          f"M={d['M']}/{d['n_seeds']} {d['state']}; NLL {d['nll']:.4f}; worst {d['worst_overshoot']:.4f}; "
-                         f"over {100 * d['crossing_rate_any']:.1f}% / material {100 * d['crossing_rate_material']:.1f}%")
+                         f"over {100 * d['crossing_rate_any']:.1f}% / material {100 * d['crossing_rate_material']:.1f}%; "
+                         f"shrunk {d['shrunk']}, rejected {d['rejected']}, recovery {d['recovery']}")
         lines.append(f"| {cell} | " + " | ".join(cells) + " |")
     return "\n".join(lines)
 
@@ -136,8 +145,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", default=str(HERE / "results" / "runs"))
     ap.add_argument("--out", default=str(HERE / "results"))
+    ap.add_argument("--replace", default=str(HERE / "results" / "runs_amend2"),
+                    help="directory of re-runs that take the place of originals of the same name; 'none' to ignore")
     args = ap.parse_args()
-    rates = {d.name[2:]: summarise_rate(load(d)) for d in sorted(Path(args.runs).glob("lr*")) if d.is_dir()}
+    rep = None if args.replace == "none" else Path(args.replace)
+    rates = {d.name[2:]: summarise_rate(load(d, rep / d.name if rep else None))
+             for d in sorted(Path(args.runs).glob("lr*")) if d.is_dir()}
     res = {"rates": rates, "overall": overall(rates)}
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
