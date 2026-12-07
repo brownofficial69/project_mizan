@@ -55,7 +55,7 @@ Task minibatch: 4 of the 8 task sentences, always.
 | B6-1.8, B6-4.0 | 1.805, 4.0 | Noisy: KL, its gradient and the guard on a fresh minibatch of 6 reference sentences |
 | B2-1.8, B2-4.0 | 1.805, 4.0 | Noisier: minibatch of 2 reference sentences |
 
-6 cells × 5 methods × 5 seeds (0 to 4) = **150 runs** of 1,000 steps each. Seeds, steps and batch sizes were picked by Claude. Runner: `experiments/phase2/run_phase2.sh`; outputs in `experiments/phase2/results/runs/`.
+6 cells × 5 methods × 5 seeds (0 to 4) = **150 runs** of 1,000 steps each. Seeds, steps and batch sizes were picked by Claude. Runner: `experiments/phase2/run_phase2.sh`. (Amendment 1 below adds a second learning rate, making 300 runs.)
 
 In the A cells the barrier and the guard-only control cannot cross by construction, because the guard and the measurement are the same computation. Zero crossings there is a check on the code, not a finding; a crossing would be reported as a bug before anything else.
 
@@ -82,6 +82,20 @@ Rules as drafted: learning rate from {1e-5, 3e-5, 1e-4, 3e-4, 1e-3} by lowest fu
 2. A crossing on first contact with the limit is driven by the step size. With a smaller learning rate the baselines might not cross at all. The crossing rates (fraction of steps over the limit) and the worst overshoot are reported beside the yes/no flag for this reason, and any "barrier ahead" verdict that rests only on first-contact overshoot at this learning rate must be described that way.
 
 The criteria below were written before the smoke test and are not changed. One point of naming: as written, "no difference" includes the case where both methods leak, so "a margin is enough" and "the guard does the work" can be triggered when the barrier and the other method both cross. The rule stands, but where it fires that way the results will call it "barrier not ahead", not "a margin is enough".
+
+## Amendment 1 (2026-12-07, pushed before any declared run): a second learning rate
+
+Decided by Shad after reading the pre-check results above. No declared run had started.
+
+- **Every cell is run at two learning rates: 1e-3 and 1e-4.** 1e-4 tied with 1e-3 on the selection rule (0.0574 against 0.0574 nats, a difference of 0.00002) and also passes the limits-bind check (largest KL 8.06). That makes 300 runs, about 6 GPU hours.
+- **Why:** at 1e-3 the baselines overshoot on first contact with the limit, which is a property of the step size. The second rate shows whether they still cross with steps ten times smaller.
+- **Nothing else changes.** Methods, cells, seeds, steps, measurement and the per-cell criteria are as written.
+- **How the two rates combine.** Every table and every named outcome is reported separately for each rate. Overall:
+  - **The barrier has a result** only if that outcome holds at both rates.
+  - **The barrier line ends here** only if the stopping rule fires at both rates.
+  - Anything else is reported as mixed, stating which rate gave what.
+- **Verdict code.** `experiments/phase2/summarise_phase2.py` implements the counting rules and is committed with this amendment, before any run exists. A diverged run counts as a material crossing, and its task NLL is set to the worst final NLL of any run in the same cell at the same rate.
+- Outputs: `experiments/phase2/results/runs/lr0.001/` and `lr0.0001/`.
 
 ## Measurement
 
