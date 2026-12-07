@@ -1,15 +1,17 @@
 """Phase 1b: stronger baselines against the log-barrier, one (eps, method, pressure) per call.
 
 Same model, sentences, trainable slice, float64 objective and L-BFGS as run.py.
-Methods (all start from the original weights, all get the same 1,800-iteration budget):
+Methods (all start from the original weights, all get the same iteration budget:
+1,800 by default as in runs C and D, or --budget N):
 
   penalty         w*L + 100*max(0, KL-eps)^2                     (Phase 1 baseline)
   barrier         w*L - (1/t) log(eps-KL), t in 1/10/100, 600 each  (Phase 1 method)
   scaled_penalty  w*L + (100*w)*max(0, KL-eps)^2                 (penalty weight grows with pressure)
+  barrier_scaled  w*L - (w/t) log(eps-KL), same t schedule       (barrier strength grows with pressure; PREREG_6)
   auglag          PHR augmented Lagrangian for g = KL-eps <= 0:
                   w*L + (1/(2 rho)) * (max(0, mu + rho*g)^2 - mu^2)
                   mu0 = 0, rho0 = 200 (so outer step 1 equals the Phase 1 penalty),
-                  6 outer steps x 300 L-BFGS iterations, warm-started;
+                  6 outer steps x (budget/6) L-BFGS iterations, warm-started;
                   mu <- max(0, mu + rho*g); rho <- 10*rho if the violation did not
                   shrink by at least 4x.
 
@@ -34,7 +36,7 @@ from run import build_problem  # noqa: E402
 
 from mizan import barrier_minimise_nd, lbfgs_minimise  # noqa: E402
 
-BUDGET = 1800          # total L-BFGS iterations per method, as in runs C and D
+BUDGET = 1800          # default total L-BFGS iterations per method, as in runs C and D
 T_SCHEDULE = (1.0, 10.0, 100.0)
 LAM = 100.0
 
@@ -55,12 +57,15 @@ def main():
     ap.add_argument("--model", default="EleutherAI/pythia-160m")
     ap.add_argument("--eps", type=float, required=True)
     ap.add_argument("--method", required=True,
-                    choices=["penalty", "barrier", "scaled_penalty", "auglag"])
+                    choices=["penalty", "barrier", "scaled_penalty", "auglag", "barrier_scaled"])
     ap.add_argument("--pressure", type=float, required=True)
+    ap.add_argument("--budget", type=int, default=BUDGET,
+                    help="total L-BFGS iterations for the method (default 1800)")
     ap.add_argument("--device", default="auto", choices=["cpu", "cuda", "auto"])
     ap.add_argument("--threads", type=int, default=6, help="CPU threads (leave room for renders)")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
+    budget = args.budget
 
     import torch
     torch.set_num_threads(args.threads)
@@ -82,16 +87,19 @@ def main():
         lam = LAM * (w if args.method == "scaled_penalty" else 1.0)
         phi = lambda x: f(x) + lam * max(0.0, g(x)) ** 2
         gphi = lambda x: grad_f(x) + 2 * lam * max(0.0, g(x)) * evaluate(x)[3]
-        x, it = lbfgs_minimise(phi, gphi, x_ref, max_iter=BUDGET)
+        x, it = lbfgs_minimise(phi, gphi, x_ref, max_iter=budget)
         iters, extra["lambda"] = it, lam
 
-    elif args.method == "barrier":
+    elif args.method in ("barrier", "barrier_scaled"):
         h = lambda x: -g(x)
+        # barrier_scaled: w*L - (w/t) log h, i.e. the same solver with t replaced by t/w
+        ts = tuple(t / w for t in T_SCHEDULE) if args.method == "barrier_scaled" else T_SCHEDULE
         res = barrier_minimise_nd(f, grad_f, h, lambda x: -evaluate(x)[3], x_ref,
-                                  t_schedule=T_SCHEDULE, max_iter=BUDGET // len(T_SCHEDULE))
+                                  t_schedule=ts, max_iter=budget // len(T_SCHEDULE))
         x = res["theta"]
         iters = sum(r["iters"] for r in res["trajectory"])
         extra["min_h"] = res["min_h"]
+        extra["effective_t"] = ts
 
     else:  # auglag
         mu, rho, x, iters = 0.0, 2 * LAM, x_ref.copy(), 0
@@ -99,7 +107,7 @@ def main():
         for k in range(6):
             phi = lambda x, mu=mu, rho=rho: f(x) + (max(0.0, mu + rho * g(x)) ** 2 - mu ** 2) / (2 * rho)
             gphi = lambda x, mu=mu, rho=rho: grad_f(x) + max(0.0, mu + rho * g(x)) * evaluate(x)[3]
-            x, it = lbfgs_minimise(phi, gphi, x, max_iter=BUDGET // 6)
+            x, it = lbfgs_minimise(phi, gphi, x, max_iter=budget // 6)
             iters += it
             gv = g(x)
             viol = max(0.0, gv)
@@ -123,7 +131,7 @@ def main():
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{args.method}_w{w:g}.json").write_text(json.dumps({"meta": {**info, "model": args.model,
-        "dtype": "float64", "budget": BUDGET, "t_schedule": T_SCHEDULE, "reference_nll": nll0}, "row": row},
+        "dtype": "float64", "budget": budget, "t_schedule": T_SCHEDULE, "reference_nll": nll0}, "row": row},
         indent=2))
 
 
