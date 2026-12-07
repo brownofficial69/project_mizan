@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "model": "EleutherAI/pythia-160m",
+    "dtype": "float32",
+    "device": "cuda",
+    "lora": {
+      "rank": 8,
+      "alpha": 16.0,
+      "a_std": 0.02,
+      "target": "attention.query_key_value, all layers",
+      "n_params": 294912
+    },
+    "task_batch": 4,
+    "cells": {
+      "A": 12,
+      "B6": 6,
+      "B2": 2
+    },
+    "lam": 100.0,
+    "rho0": 200.0,
+    "al_every": 100,
+    "margin_frac": 0.01,
+    "t_schedule": [
+      1.0,
+      10.0,
+      100.0
+    ],
+    "max_halvings": 30
+  },
+  "rule": "lowest full-set task NLL at step 300 with no non-finite value",
+  "rows": [
+    {
+      "lr": 1e-05,
+      "finite": true,
+      "nll_at_300": 1.872135,
+      "kl_at_300": 0.255348,
+      "max_kl": 0.25534772872924805,
+      "seconds_per_step": 0.0427
+    },
+    {
+      "lr": 3e-05,
+      "finite": true,
+      "nll_at_300": 0.075103,
+      "kl_at_300": 5.996329,
+      "max_kl": 5.996328830718994,
+      "seconds_per_step": 0.0426
+    },
+    {
+      "lr": 0.0001,
+      "finite": true,
+      "nll_at_300": 0.057445,
+      "kl_at_300": 7.964749,
+      "max_kl": 8.05886173248291,
+      "seconds_per_step": 0.0408
+    },
+    {
+      "lr": 0.0003,
+      "finite": true,
+      "nll_at_300": 0.057769,
+      "kl_at_300": 8.181509,
+      "max_kl": 8.444643020629883,
+      "seconds_per_step": 0.0409
+    },
+    {
+      "lr": 0.001,
+      "finite": true,
+      "nll_at_300": 0.057428,
+      "kl_at_300": 9.294737,
+      "max_kl": 9.703587532043457,
+      "seconds_per_step": 0.0412
+    }
+  ],
+  "chosen_lr": 0.001,
+  "limits_bind": true,
+  "bind_threshold": 8.0
+}
