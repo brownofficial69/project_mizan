@@ -197,7 +197,8 @@ def main():
 
         t0 = time.time()
         res = barrier_minimise_nd(f, grad_f, h, grad_h, x_ref, t_schedule=tuple(args.t_schedule),
-                                  max_iter=args.max_iter)
+                                  max_iter=args.max_iter,
+                                  scale=1.0)  # the declared Phase 1 form: w*L - (1/t) log h
         nll_b, kl_b = evaluate(res["theta"])[:2]
         rows.append({"method": "barrier", "pressure_w": w, "task_nll": nll_b, "kl": kl_b,
                      "violation": max(0.0, kl_b - eps), "min_h": res["min_h"],

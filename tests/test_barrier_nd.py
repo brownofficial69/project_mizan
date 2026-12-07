@@ -75,8 +75,10 @@ def test_barrier_halfspace_constraint(n):
     target = np.full(n, 3.0)
     ones = np.ones(n)
     f, grad_f = _scaled(lambda x: 0.5 * float((x - target) @ (x - target)), lambda x: x - target, 10.0)
+    # two stages: the default scale ties the barrier to the objective's size, so one
+    # stage at t = 20 keeps a wider margin as n grows; the second closes it
     res = barrier_minimise_nd(f, grad_f, lambda x: 1.0 - float(ones @ x), lambda x: -ones, np.zeros(n),
-                              t_schedule=(20.0,))
+                              t_schedule=(20.0, 2000.0))
     total = float(np.sum(res["theta"]))
     assert res["min_h"] > 0 and 0.90 < total < 1.0
 
@@ -139,6 +141,63 @@ def test_soft_penalty_violates_where_barrier_holds(n):
 
     assert h(x_pen) < 0.0, "soft penalty should overshoot at high pressure"
     assert barrier["min_h"] > 0.0, "log-barrier must hold the constraint"
+
+
+# --- Barrier scale: the default grows with the objective ----------------------
+
+def _pressure_problem(n, w, seed=0):
+    """Ill-conditioned quadratic task times pressure w, inside a ball."""
+    rng = np.random.default_rng(seed)
+    d = np.logspace(0, 3, n)
+    c = rng.normal(size=n) * 3.0
+    f = lambda x: w * 0.5 * float(d @ (x - c) ** 2)
+    grad_f = lambda x: w * d * (x - c)
+    h = lambda x: 0.5 - 0.5 * float(x @ x)
+    grad_h = lambda x: -x
+    return f, grad_f, h, grad_h
+
+
+@pytest.mark.parametrize("w", [1e2, 1e4, 1e6])
+def test_default_scale_makes_the_answer_independent_of_pressure(w):
+    n, ts = 16, (1.0, 10.0, 100.0)
+    base = barrier_minimise_nd(*_pressure_problem(n, 1.0), np.zeros(n), t_schedule=ts, max_iter=2000)
+    res = barrier_minimise_nd(*_pressure_problem(n, w), np.zeros(n), t_schedule=ts, max_iter=2000)
+    assert res["scale"] == pytest.approx(w * base["scale"])
+    assert np.allclose(res["theta"], base["theta"], atol=1e-3)
+    assert res["trajectory"][-1]["h"] == pytest.approx(base["trajectory"][-1]["h"], rel=1e-2)
+
+
+def test_fixed_scale_is_driven_into_the_boundary_by_pressure_where_default_is_not():
+    # The Phase 1c finding in miniature: with the barrier term held fixed, a large
+    # pressure pushes the solver against the wall; the default keeps a healthy slack.
+    n, ts, w = 16, (1.0, 10.0, 100.0), 1e4
+    fixed = barrier_minimise_nd(*_pressure_problem(n, w), np.zeros(n), t_schedule=ts, scale=1.0)
+    auto = barrier_minimise_nd(*_pressure_problem(n, w), np.zeros(n), t_schedule=ts)
+    assert fixed["min_h"] > 0 and auto["min_h"] > 0
+    assert fixed["min_h"] < 1e-6 * auto["min_h"]
+
+
+def test_scale_s_at_t_equals_unit_scale_at_t_over_s():
+    n = 8
+    prob = _pressure_problem(n, 1.0)
+    a = barrier_minimise_nd(*prob, np.zeros(n), t_schedule=(10.0,), scale=7.0, max_iter=500)
+    b = barrier_minimise_nd(*prob, np.zeros(n), t_schedule=(10.0 / 7.0,), scale=1.0, max_iter=500)
+    assert a["scale"] == 7.0 and b["scale"] == 1.0
+    assert np.allclose(a["theta"], b["theta"], atol=1e-8)
+
+
+def test_auto_scale_falls_back_to_one_when_the_start_gradient_is_zero():
+    # start exactly at the task optimum, well inside the ball
+    f, grad_f = (lambda x: float(x @ x)), (lambda x: 2.0 * x)
+    res = barrier_minimise_nd(f, grad_f, lambda x: 1.0 - float(x @ x), lambda x: -2.0 * x, np.zeros(3))
+    assert res["scale"] == 1.0 and res["min_h"] > 0
+
+
+@pytest.mark.parametrize("bad", [0.0, -2.0, float("nan"), "big"])
+def test_nd_barrier_rejects_bad_scale(bad):
+    _, f, grad_f, h, grad_h = _ball_problem(2)
+    with pytest.raises(ValueError, match="scale"):
+        barrier_minimise_nd(f, grad_f, h, grad_h, np.zeros(2), scale=bad)
 
 
 # --- Input validation --------------------------------------------------------
