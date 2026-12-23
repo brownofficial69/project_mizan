@@ -129,6 +129,10 @@ They also show one outcome in advance: with the fix, the control stalls against 
 
 **Pass condition.** All 20 re-runs must have a worst overshoot of exactly 0 and no recovery step. If any does not, the bug is not fixed: that is reported as such, the guard-only A cells are marked invalid, and no further fix is made without another amendment.
 
+### Status of Amendment 2 (added 2026-12-09, after the fact)
+
+The declared re-runs were not completed. Shad stopped them on 7 December after 1 of 20 and decided on 9 December not to resume. The pass condition was therefore not evaluated. The guard-only runs in the A cells are treated as invalid, the verdict of record is the one computed on the original 300 runs (`summary_original.json`), and the single finished re-run is reported as one run and used in no table. Results: `docs/phase2-noisy-lora.md`.
+
 ## Measurement
 
 At every step of every run, separately from anything the optimiser sees: full-set KL (all 12 reference sentences) and full-set task NLL (all 8 task sentences).

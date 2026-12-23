@@ -127,6 +127,12 @@ Write-up with every run, including the inconclusive and failed ones: [`docs/phas
 - **The barrier as first written stalls at very high pressure.** It held the limit but ended about 1.3 nats worse on task loss, and three times the iterations did not fix it. Scaling the barrier with the pressure did.
 - **What the barrier still has** is strict feasibility: it is never over the limit at any step. Whether that matters is untested.
 
+**Phase 2 (noisy LoRA training, 300 runs): mixed.** Full tables: [`docs/phase2-noisy-lora.md`](docs/phase2-noisy-lora.md).
+
+- **At learning rate 1e-4** a simpler control also holds the limit in every noisy-limit cell, so by the declared rule the barrier shows no advantage. It was the only method that was never over the limit there.
+- **At learning rate 1e-3** the penalties and a step-rejection control leak badly in most cells and the barrier mostly holds. But with a noisy estimate of the limit the barrier crossed in 3 of 20 runs, and one of those collapsed.
+- **One control is invalid in the exact-limit cells** because of a bug found after the runs. The fix was declared; the re-runs were stopped at 1 of 20.
+
 The limit is a trust region on 12 sentences, not a safety property.
 
 ## 6. Roadmap and Limitations
