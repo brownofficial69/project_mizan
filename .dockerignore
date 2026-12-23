@@ -6,4 +6,3 @@ __pycache__
 .venv
 *.docx
 document.md
-compile_mizan.py
