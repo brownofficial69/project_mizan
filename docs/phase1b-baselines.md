@@ -1,6 +1,6 @@
 # Phase 1b: does the barrier's advantage survive stronger baselines?
 
-*Results note, 30 November 2026. Follows [`phase1-writeup.md`](phase1-writeup.md). Criteria were declared before the runs in [`experiments/phase1/PREREG_5.md`](../experiments/phase1/PREREG_5.md) (commit 8801c9a, 25 November). Every number below is read from the JSON files in `experiments/phase1/results/`.*
+*Results note, 30 November 2026. Follows [`phase1-writeup.md`](phase1-writeup.md). Criteria were declared before the runs in [`experiments/phase1/PREREG_5.md`](../experiments/phase1/PREREG_5.md) (commit 3b05a26, 25 November). Every number below is read from the JSON files in `experiments/phase1/results/`.*
 
 ## Short answer
 
@@ -85,7 +85,7 @@ My prediction before running was that both baselines would match the barrier at 
 
 ## Phase 1c: why the barrier stalls (added 7 December 2026)
 
-Declared before running in [`experiments/phase1/PREREG_6.md`](../experiments/phase1/PREREG_6.md) (commit 784795b). All at eps = 4.0, w = 10,000 and 100,000. Cells are **overshoot (nats) / task NLL**.
+Declared before running in [`experiments/phase1/PREREG_6.md`](../experiments/phase1/PREREG_6.md) (commit d6fdef9). All at eps = 4.0, w = 10,000 and 100,000. Cells are **overshoot (nats) / task NLL**.
 
 | Run | Method | Budget | w = 10,000 | w = 100,000 |
 |---|---|---|---|---|

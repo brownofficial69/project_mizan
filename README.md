@@ -157,6 +157,8 @@ This work is dedicated to the public domain under CC0 1.0 Universal. The name, t
 
 ---
 
+**Note on the commit history (26 December 2026).** The history was rewritten once to remove personal contact details. Commit dates and the contents of the code, declarations and results are unchanged, but every commit hash changed. Hashes quoted in the notes are the new ones.
+
 ## 8. Contact and Contribution
 
 This is an open project. Corrections and critique are welcome, particularly from people working in alignment, optimisation, and information theory. Issues and pull requests are open.

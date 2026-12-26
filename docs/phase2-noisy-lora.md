@@ -1,6 +1,6 @@
 # Phase 2: does the barrier's "never over the limit" survive noisy LoRA training?
 
-*Results note, 9 December 2026. Follows [`phase1b-baselines.md`](phase1b-baselines.md). Criteria were declared before the runs in [`experiments/phase1/PREREG_7.md`](../experiments/phase1/PREREG_7.md) (commit c86bdc7), with Amendment 1 (97f3c8d) pushed before any run and Amendment 2 (bab9b20) written after the runs. Every number below comes from the JSON files in `experiments/phase2/results/`.*
+*Results note, 9 December 2026. Follows [`phase1b-baselines.md`](phase1b-baselines.md). Criteria were declared before the runs in [`experiments/phase1/PREREG_7.md`](../experiments/phase1/PREREG_7.md) (commit 947679d), with Amendment 1 (01c5dd8) pushed before any run and Amendment 2 (38106e6) written after the runs. Every number below comes from the JSON files in `experiments/phase2/results/`.*
 
 ## Short answer
 
